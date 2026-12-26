@@ -1,0 +1,8 @@
+demucs
+torch
+librosa
+pedalboard
+mido
+soundfile
+scipy
+numpy
