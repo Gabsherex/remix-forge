@@ -70,7 +70,7 @@ def achar_tom(notas):
     return max(((np.corrcoef(np.roll(p, k), h)[0, 1], k, modo) for modo, p in P.items() for k in range(12)))[1:]
 
 # ---------------------------------------------------------------- encaixe no tempo
-def encaixar_canto(notas, bpm, solto=.3):
+def encaixar_canto(notas, bpm, solto=.3, balada=False):
     """Programacao dinamica: coloca cada nota na grade de colcheias esticando pouco a voz.
     Volta (custo, [(tempo_original, colcheia)])."""
     col = 30 / bpm
@@ -84,9 +84,11 @@ def encaixar_canto(notas, bpm, solto=.3):
     cauda = [0] + [max(n[1] for n in notas if n[0] < A[i]) - A[i - 1] for i in range(1, len(A))]
     def lugar(i):
         c = np.where(g % 8 == 0, 0, np.where(g % 4 == 0, .02, np.where(g % 2 == 0, .05, .11))) * min(D[i], 1.5)
+        if balada: return c * 1.6  # canto lento: frase entra em qualquer tempo, so a nota longa busca o compasso
         if i == 0 or pausa[i] or D[i] > 4: c = c + np.where(g % 64 == 0, 0, np.where(g % 32 == 0, .6, 9))
         return c
     C = np.full((len(A), G), 1e9); B = np.zeros((len(A), G), int); C[0, 0] = 0
+    if balada: C[0, :16] = lugar(0)[:16]
     for i in range(1, len(A)):
         L = lugar(i); d = A[i] - A[i - 1]
         for k in range(1, G):
@@ -229,7 +231,7 @@ def acorde(tonica, modo, grau):
     e = [0, 2, 3, 5, 7, 8, 10] if modo == 'menor' else [0, 2, 4, 5, 7, 9, 11]
     return [tonica + e[(grau + k) % 7] + 12 * ((grau + k) // 7) for k in (0, 2, 4)]
 
-def harmonizar(mel, tonica, modo, n):
+def harmonizar(mel, tonica, modo, n, funcional=False):
     """Viterbi: um acorde por compasso que combine com o que esta sendo cantado."""
     graus = [0, 2, 3, 4, 5, 6] if modo == 'menor' else [0, 1, 2, 3, 4, 5]
     S = np.zeros((n, len(graus)))
@@ -240,6 +242,9 @@ def harmonizar(mel, tonica, modo, n):
                 ac = [x % 12 for x in acorde(tonica, modo, g)]
                 S[c, j] += d * (1 if m % 12 in ac else .1 if (m - ac[0]) % 12 in (2, 10, 11) else -.6)
     TR = np.array([[-.35 if a == b else .15 if (b - a) % 7 in (3, 4, 5) else 0 for b in graus] for a in graus])
+    if funcional:  # balada: so caminhos de hino (I-IV-V-I, ii-V, V-vi-IV); troca preferindo a cabeca do compasso
+        bons = {0: {3: .3, 4: .25, 5: .25, 1: .1}, 1: {4: .4}, 2: {5: .3, 3: .2}, 3: {0: .3, 4: .3, 1: .1}, 4: {0: .4, 5: .3}, 5: {3: .35, 1: .25, 4: .1}}
+        TR = np.array([[.12 if a == b else bons.get(a, {}).get(b, -.5) for b in graus] for a in graus]); S = S - .15 * np.array([g == 2 for g in graus])
     C = S[0] + [.3 if g == 0 else 0 for g in graus]; volta = []
     for c in range(1, n):
         M = C[:, None] + TR; volta.append(M.argmax(0)); C = M.max(0) + S[c] + (.12 * (np.array(graus) == 0) if c % 4 == 0 else 0)

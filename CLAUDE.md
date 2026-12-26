@@ -10,3 +10,5 @@ O usuário manda um áudio e quer o remix pronto. Rode o app, não reescreva do 
 - Estilo novo: entra em `ESTILOS`; se a estrutura for muito diferente, faça uma função como `montar_epico`.
 - Pedalboard `stretch_factor` em lista deriva ~0,6 ms/s: por isso a voz é processada em blocos.
 - Nunca suba áudio para o repositório (direitos de terceiros).
+- Som orquestral: `orquestra.py` toca a VSCO 2 CE (CC0), de https://github.com/sgossner/VSCO-2-CE. `Orquestra('../VSCO-2-CE').nota('trompas', 62, 2.0, .8)` baixa sozinha os instrumentos na primeira vez. Prefira isso a cordas e metais sintetizados. Modelo de uso: `imponentes.py`.
+- Voz com letra: a voz deve ficar uns 8 dB acima do resto na faixa de 300 a 4000 Hz, senão a letra some (ver `gospel.py`).
