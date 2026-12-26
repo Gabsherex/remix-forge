@@ -12,3 +12,7 @@ O usuário manda um áudio e quer o remix pronto. Rode o app, não reescreva do 
 - Nunca suba áudio para o repositório (direitos de terceiros).
 - Som orquestral: `orquestra.py` toca a VSCO 2 CE (CC0), de https://github.com/sgossner/VSCO-2-CE. `Orquestra('../VSCO-2-CE').nota('trompas', 62, 2.0, .8)` baixa sozinha os instrumentos na primeira vez. Prefira isso a cordas e metais sintetizados. Modelo de uso: `imponentes.py`.
 - Voz com letra: a voz deve ficar uns 8 dB acima do resto na faixa de 300 a 4000 Hz, senão a letra some (ver `gospel.py`).
+- Instrumentos reais para qualquer estilo: `instrumentos.py`. Antes: `apt-get install -y fluidsynth`. `Banda('../instrumentos').tocar(nome, notas, bpm)` baixa sozinha a biblioteca. `python instrumentos.py` mostra a hierarquia; as levadas de `demo_estilos.py` servem de modelo.
+- Prefira nesta ordem: gravado específico (orquestra.py ou bibliotecas 2 a 9) > GeneralUser GS > sintetizado. Exceção: funk, trap, house, phonk e 8bit usam os sintetizadores de `remix.py`.
+- Ainda sem gravação livre boa: cavaquinho, viola caipira, pandeiro e surdo de verdade. Sanfona só na versão GS. Se ele mandar esses sons, vire instrumento.
+- `instrumentos.masterizar(musica, referencia, saida)` imita o som de uma música que ele indicar.

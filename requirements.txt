@@ -6,3 +6,4 @@ mido
 soundfile
 scipy
 numpy
+# opcional, para masterizar por referencia: pip install --no-deps matchering resampy statsmodels patsy
