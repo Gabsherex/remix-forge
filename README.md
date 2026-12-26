@@ -8,7 +8,7 @@ Estilos: `funk`, `house`, `phonk`, `lofi`, `8bit`, `epico`. Opções: `--bpm 140
 Teste: `python teste.py musica.mp3 funk`
 
 ## Orquestra
-`orquestra.py` toca uma orquestra gravada de verdade (VSCO 2 Community Edition, licença CC0): cordas, metais, harpa, flauta e percussão. As amostras não ficam aqui: na primeira vez, o app baixa só os instrumentos que usa.
+`orquestra.py` toca uma orquestra gravada de verdade ([VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), licença CC0): cordas, metais, harpa, flauta e percussão. As amostras não ficam aqui: na primeira vez, o app baixa só os instrumentos que usa.
 
     from orquestra import Orquestra
     som = Orquestra('../VSCO-2-CE').nota('trompas', 62, 2.0, .8)   # instrumento, nota MIDI, segundos, força
